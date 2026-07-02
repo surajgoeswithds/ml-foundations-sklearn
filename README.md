@@ -16,6 +16,11 @@ Machine learning fundamentals with scikit-learn — built as part of a structure
 - `FEATURE SCALING.ipynb` — MinMaxScaler vs StandardScaler, when to use 
   each based on outliers
 - `housing.csv` — California housing dataset used throughout 
+- `PROJECT_GURGAON/main.py` — Production ML pipeline: trains RandomForest 
+  on housing data, saves model with Joblib, runs inference on new data
+- `PROJECT_GURGAON/main_old.py` — Extended version with LinearRegression, 
+  DecisionTree, RandomForest comparison using cross-validation (cv=10)
+- `PROJECT_GURGAON/housing.csv` — California housing dataset
 
 ## Topics Covered
 
@@ -35,6 +40,14 @@ Machine learning fundamentals with scikit-learn — built as part of a structure
 - Handling missing values — `SimpleImputer(strategy='median')`
 - Categorical encoding — `OrdinalEncoder` vs `OneHotEncoder`
 - Feature Scaling — `MinMaxScaler` vs `StandardScaler`
+- sklearn Pipelines — chaining SimpleImputer + StandardScaler 
+  in sequence, preventing data leakage
+- ColumnTransformer — applying num_pipeline and cat_pipeline 
+  simultaneously to different column types
+- Cross-Validation (cv=10) — k-fold evaluation, neg_root_mean_squared_error
+- Model comparison — LinearRegression vs DecisionTree vs RandomForest
+- Model Persistence — saving/loading with Joblib (`model.pkl`, `pipeline.pkl`)
+- Train-once, serve-many pattern using `os.path.exists()`
 
 ## Key Concepts
 
@@ -52,6 +65,12 @@ Machine learning fundamentals with scikit-learn — built as part of a structure
 | Sparse Matrix | Stores only non-zero values — `.toarray()` to convert |
 | MinMaxScaler | Scales to fixed range — sensitive to outliers |
 | StandardScaler | Zero mean, unit variance — robust to outliers |
+| Pipeline | Chains transformers in sequence — prevents data leakage |
+| ColumnTransformer | Applies different pipelines to different column types |
+| Cross-Validation | k-fold evaluation — more reliable than single train/test split |
+| neg_root_mean_squared_error | Sklearn negates RMSE to fit higher-is-better convention |
+| Joblib | Serializes trained model to disk — train once, serve many |
+| os.path.exists() | Checks if model exists — skips retraining if already saved |
 
 ## Libraries Used
 - `scikit-learn` — `DecisionTreeClassifier`, `plot_tree`, `StratifiedShuffleSplit`
@@ -61,6 +80,16 @@ Machine learning fundamentals with scikit-learn — built as part of a structure
 - `sklearn.impute` — `SimpleImputer`
 - `sklearn.preprocessing` — `OrdinalEncoder`, `OneHotEncoder`, 
   `MinMaxScaler`, `StandardScaler`
+  - `sklearn.pipeline` — `Pipeline`
+- `sklearn.compose` — `ColumnTransformer`
+- `sklearn.ensemble` — `RandomForestRegressor`
+- `sklearn.linear_model` — `LinearRegression`
+- `sklearn.tree` — `DecisionTreeRegressor`
+- `sklearn.metrics` — `root_mean_squared_error`
+- `sklearn.model_selection` — `cross_val_score`
+- `joblib` — model and pipeline persistence
+- `os` — `os.path.exists()` for train/inference branching
 
 ## Status
-🔄 In Progress 
+✅ COMPLETED
+📁 Project Gurgaon: House price prediction pipeline built and tested

@@ -1,0 +1,6 @@
+model.pkl
+pipeline.pkl
+.vscode/
+input.csv
+input - Copy.csv
+output.csv
